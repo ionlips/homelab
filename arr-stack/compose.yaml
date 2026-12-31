@@ -88,12 +88,10 @@ services:
       - /data/media:/data/media
 
   flaresolverr:
-    <<: *common-keys
     container_name: flaresolverr
     environment:
-      <<: *common-env
       LOG_LEVEL: info
+      TZ: $TZ
     image: ghcr.io/flaresolverr/flaresolverr
-    ports:
-      - 8191:8191
+    restart: unless-stopped
 
