@@ -1,5 +1,5 @@
 x-common-env: &common-env
-  PGID: $GUID
+  PGID: $PGID
   PUID: $PUID
   TZ: $TZ
   UMASK: $UMASK
@@ -41,7 +41,7 @@ services:
         condition: service_healthy
     environment:
       <<: *common-env
-      WEBUI_PORT=8081
+      WEBUI_PORT: 8081
     image: lscr.io/linuxserver/qbittorrent
     network_mode: "service:gluetun"
     volumes:
@@ -76,3 +76,4 @@ services:
     volumes:
       - /docker/appdata/sonarr:/config
       - /data:/data
+
