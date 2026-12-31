@@ -1,0 +1,3 @@
+[submodule "third-party/automated_arr"]
+	path = third-party/automated_arr
+	url = https://github.com/automation-avenue/automated_arr.git
