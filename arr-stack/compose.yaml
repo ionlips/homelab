@@ -77,3 +77,13 @@ services:
       - /docker/appdata/sonarr:/config
       - /data:/data
 
+  jellyfin:
+    <<: *common-keys
+    container_name: jellyfin
+    image: lscr.io/linuxserver/jellyfin
+    ports:
+      - "8096:8096"
+    volumes:
+      - /docker/appdata/jellyfin:/config
+      - /data/media:/data/media
+
