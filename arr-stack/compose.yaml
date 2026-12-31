@@ -1,4 +1,15 @@
+x-common-env: &common-env
+  PGID: $GUID
+  PUID: $PUID
+  TZ: $TZ
+  UMASK: $UMASK
+
+x-common-keys: &common-keys
+  environment: *common-env
+  restart: unless-stopped
+
 services:
+
   gluetun:
     cap_add:
       - NET_ADMIN
@@ -8,7 +19,7 @@ services:
     environment:
       - PORT_FORWARD_ONLY=on
       - SERVER_COUNTRIES=Ireland
-      - TZ=Europe/Dublin
+      - TZ=$TZ
       - VPN_PORT_FORWARDING=on
       - VPN_PORT_FORWARDING_DOWN_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo\"}" http://127.0.0.1:8081/api/v2/app/setPreferences'
       - VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8081/api/v2/app/setPreferences'
@@ -21,61 +32,47 @@ services:
     restart: unless-stopped
     volumes:
       - /docker/appdata/gluetun:/gluetun
+
   qbittorrent:
+    <<: *common-keys
     container_name: qbittorrent
     depends_on:
       gluetun:
         condition: service_healthy
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Dublin
-      - UMASK=002
-      - WEBUI_PORT=8081
+      <<: *common-env
+      WEBUI_PORT=8081
     image: lscr.io/linuxserver/qbittorrent
     network_mode: "service:gluetun"
-    restart: unless-stopped
     volumes:
       - /docker/appdata/qbittorrent:/config
       - /data/torrents:/data/torrents
+
   prowlarr:
+    <<: *common-keys
     container_name: prowlarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Dublin
-      - UMASK=002
     image: lscr.io/linuxserver/prowlarr
     ports:
       - "9696:9696"
-    restart: unless-stopped
     volumes:
       - /docker/appdata/prowlarr:/config
+
   radarr:
+    <<: *common-keys
     container_name: radarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Dublin
-      - UMASK=002
     image: lscr.io/linuxserver/radarr
     ports:
       - "7878:7878"
-    restart: unless-stopped
     volumes:
       - /docker/appdata/radarr:/config
       - /data:/data
+
   sonarr:
+    <<: *common-keys
     container_name: sonarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Dublin
-      - UMASK=002
     image: lscr.io/linuxserver/sonarr
     ports:
       - "8989:8989"
-    restart: unless-stopped
     volumes:
       - /docker/appdata/sonarr:/config
       - /data:/data
