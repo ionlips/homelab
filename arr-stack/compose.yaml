@@ -28,7 +28,7 @@ services:
       WIREGUARD_PRIVATE_KEY: $WIREGUARD_PRIVATE_KEY
     image: qmcgaw/gluetun
     ports:
-      - "8081:8081"
+      - 8081:8081
     restart: unless-stopped
     volumes:
       - /docker/appdata/gluetun:/gluetun
@@ -43,7 +43,7 @@ services:
       <<: *common-env
       WEBUI_PORT: 8081
     image: lscr.io/linuxserver/qbittorrent
-    network_mode: "service:gluetun"
+    network_mode: service:gluetun
     volumes:
       - /docker/appdata/qbittorrent:/config
       - /data/torrents:/data/torrents
@@ -53,7 +53,7 @@ services:
     container_name: prowlarr
     image: lscr.io/linuxserver/prowlarr
     ports:
-      - "9696:9696"
+      - 9696:9696
     volumes:
       - /docker/appdata/prowlarr:/config
 
@@ -62,7 +62,7 @@ services:
     container_name: radarr
     image: lscr.io/linuxserver/radarr
     ports:
-      - "7878:7878"
+      - 7878:7878
     volumes:
       - /docker/appdata/radarr:/config
       - /data:/data
@@ -72,7 +72,7 @@ services:
     container_name: sonarr
     image: lscr.io/linuxserver/sonarr
     ports:
-      - "8989:8989"
+      - 8989:8989
     volumes:
       - /docker/appdata/sonarr:/config
       - /data:/data
@@ -82,7 +82,7 @@ services:
     container_name: jellyfin
     image: lscr.io/linuxserver/jellyfin
     ports:
-      - "8096:8096"
+      - 8096:8096
     volumes:
       - /docker/appdata/jellyfin:/config
       - /data/media:/data/media
@@ -93,7 +93,7 @@ services:
     environment:
       <<: *common-env
       LOG_LEVEL: info
-    image: ghcr.io/flaresolverr/flaresolverr:latest
+    image: ghcr.io/flaresolverr/flaresolverr
     ports:
       - 8191:8191
 
