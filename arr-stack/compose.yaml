@@ -17,7 +17,7 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     environment:
-      PORT_FORWARD_ONLY: "on""
+      PORT_FORWARD_ONLY: "on"
       SERVER_COUNTRIES: Ireland
       TZ: $TZ
       VPN_PORT_FORWARDING: "on"
