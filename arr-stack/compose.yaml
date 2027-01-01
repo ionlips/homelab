@@ -1,13 +1,15 @@
 services:
 
-  flaresolverr:
-    container_name: flaresolverr
+  byparr:
+    container_name: byparr
     environment:
-      - LOG_LEVEL=info
       - TZ=Europe/Dublin
-    image: ghcr.io/flaresolverr/flaresolverr
+    image: ghcr.io/thephaseless/byparr
     network_mode: service:gluetun
     restart: unless-stopped
+    shm_size: 1gb
+    tmpfs:
+      - /tmp:exec,mode=1777,size=1G
 
   gluetun:
     cap_add:
