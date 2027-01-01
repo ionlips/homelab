@@ -69,6 +69,24 @@ services:
       - /docker/appdata/jellyfin:/config
       - /data/media:/data/media
 
+  plex:
+    container_name: plex
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Dublin
+      - UMASK=002
+      - VERSION=docker
+    image: lscr.io/linuxserver/plex
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /data/media/movies:/data/media/movies
+      - /data/media/tv:/data/media/tv
+      - /docker/appdata/plex:/config
+
   prowlarr:
     container_name: prowlarr
     environment:
