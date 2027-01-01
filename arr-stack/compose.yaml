@@ -1,5 +1,19 @@
 services:
 
+  bazarr:
+    container_name: bazarr
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - TZ=Europe/Dublin
+      - UMASK=002
+    image: lscr.io/linuxserver/bazarr
+    restart: unless-stopped
+    network_mode: service:gluetun
+    volumes:
+      - /docker/appdata/bazarr:/config
+      - /data/media:/data/media
+
   byparr:
     container_name: byparr
     environment:
@@ -29,6 +43,7 @@ services:
       - WIREGUARD_PRIVATE_KEY=$WIREGUARD_PRIVATE_KEY
     image: qmcgaw/gluetun
     ports:
+      - 6767:6767 # Bazarr.
       - 7878:7878 # Radarr.
       - 8081:8081 # qBittorrent.
       - 8989:8989 # Sonarr.
