@@ -29,6 +29,7 @@ services:
     image: qmcgaw/gluetun
     ports:
       - 8081:8081
+      - 9696:9696
     restart: unless-stopped
     volumes:
       - /docker/appdata/gluetun:/gluetun
@@ -51,9 +52,11 @@ services:
   prowlarr:
     <<: *common-keys
     container_name: prowlarr
+    depends_on:
+      gluetun:
+        condition: service_healthy
     image: lscr.io/linuxserver/prowlarr
-    ports:
-      - 9696:9696
+    network_mode: service:gluetun
     volumes:
       - /docker/appdata/prowlarr:/config
 
@@ -89,9 +92,13 @@ services:
 
   flaresolverr:
     container_name: flaresolverr
+    depends_on:
+      gluetun:
+        condition: service_healthy
     environment:
       LOG_LEVEL: info
       TZ: $TZ
     image: ghcr.io/flaresolverr/flaresolverr
+    network_mode: service:gluetun
     restart: unless-stopped
 
