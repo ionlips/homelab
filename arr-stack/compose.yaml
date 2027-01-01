@@ -19,7 +19,7 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       - PORT_FORWARD_ONLY=on
-      - SERVER_COUNTRIES=Ireland
+      - SERVER_COUNTRIES=Netherlands
       - TZ=Europe/Dublin
       - VPN_PORT_FORWARDING=on
       - VPN_PORT_FORWARDING_DOWN_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo\"}" http://127.0.0.1:8081/api/v2/app/setPreferences'
