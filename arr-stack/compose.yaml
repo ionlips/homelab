@@ -27,8 +27,10 @@ services:
       - WIREGUARD_PRIVATE_KEY=$WIREGUARD_PRIVATE_KEY
     image: qmcgaw/gluetun
     ports:
-      - 8081:8081
-      - 9696:9696
+      - 7878:7878 # Radarr.
+      - 8081:8081 # qBittorrent.
+      - 8989:8989 # Sonarr.
+      - 9696:9696 # Prowlarr.
     restart: unless-stopped
     volumes:
       - /docker/appdata/gluetun:/gluetun
@@ -84,8 +86,7 @@ services:
       - TZ=Europe/Dublin
       - UMASK=002
     image: lscr.io/linuxserver/radarr
-    ports:
-      - 7878:7878
+    network_mode: service:gluetun
     restart: unless-stopped
     volumes:
       - /docker/appdata/radarr:/config
@@ -99,8 +100,7 @@ services:
       - TZ=Europe/Dublin
       - UMASK=002
     image: lscr.io/linuxserver/sonarr
-    ports:
-      - 8989:8989
+    network_mode: service:gluetun
     restart: unless-stopped
     volumes:
       - /docker/appdata/sonarr:/config
